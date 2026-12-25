@@ -42,7 +42,7 @@ h2 em{color:var(--bronze2)}
 .btn-glass{color:var(--cream);background:rgba(250,246,241,.1);border-color:rgba(233,211,164,.55);backdrop-filter:blur(12px)}
 .btn-glass:hover{background:var(--cream);color:var(--esp);border-color:var(--cream)}
 .btn-bronze{background:var(--bronze);color:var(--cream)}.btn-bronze:hover{background:var(--esp);transform:translateY(-2px)}
-.btn-line{border-color:rgba(70,48,40,.4);color:var(--bronze)}.btn-line:hover{background:var(--bronze);color:var(--cream)}
+.btn-line{border-color:rgba(70,48,40,.4);color:var(--bronze);background-color:transparent}.btn-line:hover{background:var(--bronze);color:var(--cream)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* weiche Einblendungen */
@@ -798,6 +798,18 @@ h3{font-weight:400!important}
 #ablauf::before,#bewertungen::before,#fragen::before,#studio::before,#kontakt::before{content:"";position:absolute;top:0;left:50%;width:min(1096px,86%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(168,131,84,.55),transparent)}
 .hero .lead{color:#7d5434}
 
+#behandlungen{scroll-margin-top:20px}
+/* Handy: nichts läuft seitlich aus dem Bild, alles steht sofort da */
+@media(max-width:760px){
+ .rv,.rv.in,.pic,.pic.in,.arch.pic{opacity:1!important;transform:none!important;transition:none!important}
+ .pic,.pic.in{clip-path:none!important}.pic{border-radius:18px;overflow:hidden}.pic img,.pic video{transform:none!important}
+ .studio-reihe{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;gap:12px;overflow:visible;margin:0;padding:0}
+ .clips{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;margin-right:0;padding:2px 0 8px}
+ .sp-toc .wrap{flex-wrap:wrap;overflow:visible}
+ .revs{overflow:visible;-webkit-mask:none;mask:none;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}
+ .revs .t{display:grid;gap:14px;width:auto;animation:none;transform:none}.revs .q{width:auto;max-width:none;margin:0}.revs .q:nth-child(n+5){display:none}
+}
+
 /* ===== Leistungsseiten ===== */
 .sp-ba{max-width:560px;margin:28px 8px 0}.prose .ba-note{margin:26px 8px 0;font-size:14px}
 
@@ -903,3 +915,6 @@ h1,h2,h3{hyphens:manual;-webkit-hyphens:manual}
 @media(max-width:860px){.sp-hero{padding-top:110px}.sp-hero .wrap{grid-template-columns:minmax(0,1fr)}.sp-media{justify-self:center;width:min(86%,360px)}}
 @media(max-width:560px){.sp-hero h1{font-size:clamp(34px,9.6vw,44px)}.sp-facts{grid-template-columns:1fr}.sp-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 20px}.sp-facts div+div{border-left:0;border-top:1px solid var(--line)}.sp-facts dd{margin:0;text-align:right}.sp-facts dt{flex:none;max-width:60%;letter-spacing:.08em}
 .sp-toc .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.sp-toc a{flex:none}.sp-photo{aspect-ratio:4/3}.steps li{gap:14px}}
+
+@media(max-width:760px){.wf-in,.kw[open]{animation:none}.sp-toc .wrap{flex-wrap:wrap;overflow:visible}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;margin-right:0;padding:2px 0 8px}.clips figure:last-child:nth-child(odd){grid-column:1/-1}.clips figcaption{left:12px;right:8px;font-size:21px}}

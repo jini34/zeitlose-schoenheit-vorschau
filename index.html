@@ -62,7 +62,7 @@ h2 em{color:var(--bronze2)}
 .btn-glass{color:var(--cream);background:rgba(250,246,241,.1);border-color:rgba(233,211,164,.55);backdrop-filter:blur(12px)}
 .btn-glass:hover{background:var(--cream);color:var(--esp);border-color:var(--cream)}
 .btn-bronze{background:var(--bronze);color:var(--cream)}.btn-bronze:hover{background:var(--esp);transform:translateY(-2px)}
-.btn-line{border-color:rgba(70,48,40,.4);color:var(--bronze)}.btn-line:hover{background:var(--bronze);color:var(--cream)}
+.btn-line{border-color:rgba(70,48,40,.4);color:var(--bronze);background-color:transparent}.btn-line:hover{background:var(--bronze);color:var(--cream)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* weiche Einblendungen */
@@ -817,6 +817,18 @@ h3{font-weight:400!important}
 #fragen,#studio{padding-top:clamp(90px,9vw,130px)!important}
 #ablauf::before,#bewertungen::before,#fragen::before,#studio::before,#kontakt::before{content:"";position:absolute;top:0;left:50%;width:min(1096px,86%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(168,131,84,.55),transparent)}
 .hero .lead{color:#7d5434}
+
+#behandlungen{scroll-margin-top:20px}
+/* Handy: nichts läuft seitlich aus dem Bild, alles steht sofort da */
+@media(max-width:760px){
+ .rv,.rv.in,.pic,.pic.in,.arch.pic{opacity:1!important;transform:none!important;transition:none!important}
+ .pic,.pic.in{clip-path:none!important}.pic{border-radius:18px;overflow:hidden}.pic img,.pic video{transform:none!important}
+ .studio-reihe{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;gap:12px;overflow:visible;margin:0;padding:0}
+ .clips{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;margin-right:0;padding:2px 0 8px}
+ .sp-toc .wrap{flex-wrap:wrap;overflow:visible}
+ .revs{overflow:visible;-webkit-mask:none;mask:none;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}
+ .revs .t{display:grid;gap:14px;width:auto;animation:none;transform:none}.revs .q{width:auto;max-width:none;margin:0}.revs .q:nth-child(n+5){display:none}
+}
 </style>
 </head>
 <body>
@@ -832,12 +844,12 @@ h3{font-weight:400!important}
 <section class="hero" id="top">
  <div class="wrap hero-grid">
  <div class="hero-txt">
-  <h1 class="h1k rv"><span class="nw">Permanent Make-up, Powder Brows</span> <span class="nw">und Wimpernverlängerung in Salzburg</span></h1>
+  <h1 class="h1k rv"><span class="nw">Permanent <span style="white-space:nowrap">Make-up,</span> Powder Brows</span> <span class="nw">und Wimpernverlängerung in Salzburg</span></h1>
   <p class="gruss rv d1">Schön, dass <em>du da bist</em></p>
   <p class="lead rv d2">Mit individuellen Behandlungen und viel Liebe zum Detail möchte ich nicht verändern, sondern das Besondere an dir hervorheben, in einer Atmosphäre, in der du dich rundum wohlfühlen kannst.</p>
   <div class="cta rv d3">
    <a class="btn btn-champ" href="#termin" data-book>Termin anfragen</a>
-   <a class="btn btn-glass" href="#leistungen">Leistungen entdecken</a>
+   <a class="btn btn-glass" href="#behandlungen">Leistungen entdecken</a>
   </div>
   <div class="owner rv d4"><span><b>Amra Sejdinovic</b><i aria-hidden="true">✦</i>Inhaberin und Kosmetikerin</span></div>
  </div>
@@ -881,7 +893,7 @@ h3{font-weight:400!important}
  <div class="lips-in">
   <div class="lips-v rv"><video src="videos/lippen-gross.mp4" poster="img/lippen-gross.webp?w=1798196913" muted loop playsinline preload="none" aria-label="Lippen einer Kundin nach der Lippenpigmentierung bei Zeitlose Schönheit in Salzburg"></video></div>
   <div class="lips-t">
-   <div class="label rv">Permanent Make-up Lippen</div><h2 class="rv d1" id="lips-h">Permanent Make-up für deine <em>Lippen</em>.</h2>
+   <div class="label rv">Permanent Make-up Lippen</div><h2 class="rv d1" id="lips-h">Permanent <span style="white-space:nowrap">Make-up</span> für deine <em>Lippen</em>.</h2>
    <p class="lead rv d2">Mehr Farbe und eine klare Kontur für deine Lippen, auch an Tagen ohne Lippenstift. Den Ton suchen wir gemeinsam aus, ganz individuell für dich.</p>
    
    <div class="lips-b rv d3"><a class="btn btn-bronze" href="#termin">Termin anfragen</a><a class="btn btn-line" href="services/lippenpigmentierung-salzburg/">Mehr erfahren</a></div>
@@ -895,7 +907,7 @@ h3{font-weight:400!important}
    <div><div class="label rv">Leistungen in Salzburg</div><h2 class="rv d1">Meine <em>Behandlungen</em> für&nbsp;dich</h2></div>
    <p class="lead rv d2">Drei Bereiche, alles aus einer Hand: Permanent Make-up (PMU), Lifting und Wimpern-Extensions. Hier findest du alle Behandlungen und Preise. Du bist unsicher, was zu dir passt? Dann berate ich dich gern.</p>
   </div>
-  <div class="cards"><a class="card rv d0" href="services/powder-brows-salzburg/"><video style="object-position:50% 40%" src="videos/vorher-nachher-karte.mp4" poster="img/vorher-nachher-karte.webp?w=1798196913" muted loop playsinline preload="none" aria-label="Kundin vor ihren Powder Brows, beim Pigmentieren bei Zeitlose Schönheit in Salzburg und danach"></video><span class="tg">Mein Schwerpunkt</span><h3>Permanent <em>Make-up</em></h3><p>Powder Brows, Lippen, Wimpernkranz und Korrektur von altem Permanent Make-up. Für ein Ergebnis, das morgens einfach schon da&nbsp;ist.</p><div class="meta"><b>ab&nbsp;200&nbsp;€</b><span class="go">→</span></div></a><a class="card rv d1" href="services/augenbrauenlifting/"><img decoding="async" width="1000" height="1250" style="object-position:50% 35%" loading="lazy" src="img/leistungen/korean-lash-lift-salzburg.webp?w=1798195735" alt="Kundin nach dem Korean Lash Lift bei Zeitlose Schönheit in Salzburg"><h3>Brauen &amp; Wimpern <em>Lifting</em></h3><p>Brow Lifting, Lash Lifting und Korean Lash Lift. Deine eigenen Härchen, schön in Form gebracht und ganz ohne Nadel.</p><div class="meta"><b>ab&nbsp;55&nbsp;€</b><span class="go">→</span></div></a><a class="card rv d2" href="services/wimpernverlaengerung/"><video style="object-position:50% 85%" src="videos/wimpernverlaengerung-deluxe.mp4" poster="img/wimpernverlaengerung-deluxe.webp?w=1798196913" muted loop playsinline preload="none" aria-label="Nahaufnahme einer Wimpernverlängerung bei Zeitlose Schönheit in Salzburg"></video><h3>Wimpern-<em>Extensions</em></h3><p>Deine Wimpernverlängerung in 1:1, Softvolumen, Volumen oder Megavolumen. Von ganz natürlich bis richtig auffällig.</p><div class="meta"><b>ab&nbsp;119&nbsp;€</b><span class="go">→</span></div></a></div>
+  <div class="cards" id="behandlungen"><a class="card rv d0" href="services/powder-brows-salzburg/"><video style="object-position:50% 40%" src="videos/vorher-nachher-karte.mp4" poster="img/vorher-nachher-karte.webp?w=1798196913" muted loop playsinline preload="none" aria-label="Kundin vor ihren Powder Brows, beim Pigmentieren bei Zeitlose Schönheit in Salzburg und danach"></video><span class="tg">Mein Schwerpunkt</span><h3>Permanent <em>Make-up</em></h3><p>Powder Brows, Lippen, Wimpernkranz und Korrektur von altem Permanent Make-up. Für ein Ergebnis, das morgens einfach schon da&nbsp;ist.</p><div class="meta"><b>ab&nbsp;200&nbsp;€</b><span class="go">→</span></div></a><a class="card rv d1" href="services/augenbrauenlifting/"><img decoding="async" width="1000" height="1250" style="object-position:50% 35%" loading="lazy" src="img/leistungen/korean-lash-lift-salzburg.webp?w=1798195735" alt="Kundin nach dem Korean Lash Lift bei Zeitlose Schönheit in Salzburg"><h3>Brauen &amp; Wimpern <em>Lifting</em></h3><p>Brow Lifting, Lash Lifting und Korean Lash Lift. Deine eigenen Härchen, schön in Form gebracht und ganz ohne Nadel.</p><div class="meta"><b>ab&nbsp;55&nbsp;€</b><span class="go">→</span></div></a><a class="card rv d2" href="services/wimpernverlaengerung/"><video style="object-position:50% 85%" src="videos/wimpernverlaengerung-deluxe.mp4" poster="img/wimpernverlaengerung-deluxe.webp?w=1798196913" muted loop playsinline preload="none" aria-label="Nahaufnahme einer Wimpernverlängerung bei Zeitlose Schönheit in Salzburg"></video><h3>Wimpern-<em>Extensions</em></h3><p>Deine Wimpernverlängerung in 1:1, Softvolumen, Volumen oder Megavolumen. Von ganz natürlich bis richtig auffällig.</p><div class="meta"><b>ab&nbsp;119&nbsp;€</b><span class="go">→</span></div></a></div>
   <div class="allsvc" id="preise"><div class="svcgroup rv"><h3>Permanent Make-up</h3><p>Lange haltbar, mit kostenloser Beratung</p><a href="services/powder-brows-salzburg/"><span>Powder Brows</span><span>450&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/lippenpigmentierung-salzburg/"><span>Lippenpigmentierung</span><span>480&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/wimpernkranzverdichtung-salzburg/"><span>Wimpernkranz&shy;verdichtung</span><span>ab&nbsp;200&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/permanent-make-up-korrektur-salzburg/"><span>Permanent Make-up Korrektur</span><span>auf Anfrage <i aria-hidden="true">→</i></span></a></div><div class="svcgroup rv"><h3>Lifting</h3><p>Für Brauen und Wimpern, ganz ohne Nadel</p><a href="services/augenbrauenlifting/"><span>Brow Lifting</span><span>ab&nbsp;55&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/wimpernlifting/"><span>Lash Lifting</span><span>80&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/korean-lash-lift-salzburg/"><span>Korean Lash&nbsp;Lift</span><span>89&nbsp;€ <i aria-hidden="true">→</i></span></a><span class="svc-sub">Farbe und&nbsp;Form</span><a href="services/henna-brows-salzburg/"><span>Henna Brows</span><span>ab&nbsp;18&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/augenbrauen-faerben/"><span>Augenbrauen färben</span><span>15&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/wimpern-faerben/"><span>Wimpern färben</span><span>18&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/fadentechnik-salzburg/"><span>Fadentechnik</span><span>ab&nbsp;15&nbsp;€ <i aria-hidden="true">→</i></span></a></div><div class="svcgroup rv"><h3>Wimpern-Extensions</h3><p>Längere, vollere Wimpern</p><a href="services/wimpernverlaengerung/"><span>Wimpernverlängerung</span><span>ab&nbsp;119&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/wimpernverlaengerung/#eins-zu-eins"><span>1:1 Technik</span><span>119&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/wimpernverlaengerung/#softvolumen"><span>Softvolumen</span><span>129&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/wimpernverlaengerung/#volumen"><span>Volumen</span><span>139&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/wimpernverlaengerung/#megavolumen"><span>Megavolumen</span><span>159&nbsp;€ <i aria-hidden="true">→</i></span></a><a href="services/wimpernverlaengerung/#finder"><span>Welche Wimpern passen zu&nbsp;dir?</span><span>Zum Test <i aria-hidden="true">→</i></span></a></div></div>
   <p class="pnote rv">Die Beratung ist kostenlos. Für Permanent Make-up komme ich ab einem Buchungswert von 1.000&nbsp;€ auch zu dir nach Hause oder an deinen Wunschort, ideal für Freundinnen oder Mutter und Tochter. Die Anfahrt wird nach Entfernung berechnet.</p>
   <p class="pcta rv"><a class="btn btn-champ" href="#termin" data-book>Termin anfragen</a></p>
