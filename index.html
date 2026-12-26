@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://amras-art.at/"><meta property="og:image" content="https://amras-art.at/img/amra-portrait.jpg"><meta property="og:image:alt" content="Amra Sejdinovic, Inhaberin von Zeitlose Schönheit in Salzburg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3e9df">
-<link rel="icon" type="image/png" sizes="192x192" href="img/zs-symbol.png?v=2"><link rel="apple-touch-icon" href="img/zs-handy.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="img/zs-symbol.png?v=3"><link rel="apple-touch-icon" href="img/zs-handy.png?v=3">
 <link rel="preload" href="fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/powder-lachen.webp?w=1798196913" as="image" fetchpriority="high">
@@ -829,6 +829,31 @@ h3{font-weight:400!important}
  .revs{overflow:visible;-webkit-mask:none;mask:none;padding-left:max(5vw,22px);padding-right:max(5vw,22px)}
  .revs .t{display:grid;gap:14px;width:auto;animation:none;transform:none}.revs .q{width:auto;max-width:none;margin:0}.revs .q:nth-child(n+5){display:none}
 }
+
+/* Menü mit drei Strichen, offen als Kreuz */
+#burger::after,#burger:hover::after{width:26px;height:17px;transition:none;background:linear-gradient(var(--rot),var(--rot)) 0 0/100% 2px no-repeat,linear-gradient(var(--rot),var(--rot)) 0 50%/100% 2px no-repeat,linear-gradient(var(--rot),var(--rot)) 0 100%/100% 2px no-repeat}
+body.menu #burger::after{width:20px;height:20px;background:linear-gradient(45deg,transparent calc(50% - 1px),var(--rot) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),var(--rot) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+/* Handy und Tablet: Termin-Knopf steht direkt unter der Begrüßung, der Text danach */
+@media(max-width:1080px){
+ .hero-txt{display:flex;flex-direction:column}.hero-txt .cta{order:1;margin-top:28px}.hero .hero-txt .lead{order:2;margin:30px 0 0}.hero-txt .owner{order:3;margin-top:28px}
+}
+@media(min-width:761px) and (max-width:1080px){.hero{min-height:min(100svh,820px)}.hero .hero-grid{padding-top:120px;padding-bottom:70px}.hero-txt .cta{flex-direction:column;align-items:flex-start;gap:12px}.hero-txt .cta .btn{min-width:260px}.facts{margin-top:0}}
+@media(max-width:760px){
+ .hero{min-height:0}.hero .hero-grid{padding-bottom:40px;gap:0;align-items:stretch}
+ .hero-img{height:clamp(315px,56svh,450px);margin-bottom:0}
+ .hero-img img.amra-hero,.hero-img .hv{object-position:50% 52%;transform:none!important}.hero-img::after{height:15%;bottom:-1px;background:linear-gradient(rgba(250,246,241,0),var(--cream) 96%)}
+ .hero-txt{margin-top:10px}.hero h1.h1k{margin-bottom:10px}
+ .hero-txt .cta{flex-direction:column;flex-wrap:nowrap;gap:10px;margin-top:20px}.hero-txt .cta .btn{width:100%}
+ .hero .hero-txt .lead{margin-top:26px;line-height:1.7;max-width:none}.hero-txt .owner{max-width:none;margin-top:24px}
+ .facts{margin-top:0}
+ .sec{padding:64px 0}.lh{margin-bottom:32px}.pics{max-width:310px}
+ .sec .label,.lips .label{margin-bottom:16px}.sec h2+.lead,.lips h2+.lead,.ba-head .lead,.studio-kopf .lead{margin-top:18px}
+ .flow{grid-template-columns:1fr;gap:24px;margin-top:34px} .flow .st{display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:20px;align-content:center;margin:0}.flow .st .pic{grid-row:1/span 5;aspect-ratio:3/4}.flow .st::before,.flow .st::after{content:"";grid-column:2;align-self:stretch}.flow .st::before{order:0}.flow .st .n{margin:0 0 4px}.flow .st h3,.flow .st p,.flow .st .n{grid-column:2}
+}
+@media(max-width:560px){.card video,.card img{aspect-ratio:1/1}}
+@media(max-width:479px) and (max-height:620px){.hero-img img.amra-hero,.hero-img .hv{object-position:50% 36%}}
+@media(min-width:480px) and (max-width:760px){.hero-img{height:clamp(400px,58svh,600px)}}
+@media(max-width:560px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 20px}footer .wrap>:first-child,footer .wrap>:last-child:not(:nth-child(-n+6)){grid-column:1/-1}}
 </style>
 </head>
 <body>
