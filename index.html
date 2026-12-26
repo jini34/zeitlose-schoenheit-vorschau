@@ -846,7 +846,7 @@ body.menu #burger::after{width:20px;height:20px;background:linear-gradient(45deg
  .hero-img img.amra-hero,.hero-img .hv{object-position:50% 52%;transform:none!important}.hero-img::after{height:15%;bottom:-1px;background:linear-gradient(rgba(250,246,241,0),var(--cream) 96%)}
  .hero-txt{margin-top:10px}.hero h1.h1k{margin-bottom:10px}
  .hero-txt .cta{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;margin-top:18px}.hero-txt .cta .btn{width:100%;padding:0 6px;font-size:12px;letter-spacing:.1em}.hero-txt .cta .lang{display:none}
- .hero .hero-txt .lead{margin-top:var(--l,20px);line-height:1.5;max-width:none}.hero .hero-txt .lead{padding-bottom:16px;border-bottom:1px solid rgba(168,131,84,.4)}.hero-txt .owner{max-width:none;margin-top:var(--o,16px);padding-top:0;border-top:0}
+ .hero .hero-txt .lead{margin-top:var(--l,20px);line-height:1.5;max-width:none}.hero-txt .owner{max-width:none;margin-top:var(--o,28px);padding-top:18px}
  .facts{margin-top:0}
  .sec{padding:64px 0}.lh{margin-bottom:32px}.pics{max-width:310px}
  .sec .label,.lips .label{margin-bottom:16px}.sec h2+.lead,.lips h2+.lead,.ba-head .lead,.studio-kopf .lead{margin-top:18px}
@@ -897,7 +897,7 @@ body.menu #burger::after{width:20px;height:20px;background:linear-gradient(45deg
  <div class="scroll" aria-hidden="true">Entdecken<i></i></div>
 </section>
 <script>
-/* Erster Bildschirm am Handy und Tablet: Texte stehen ganz da oder beginnen erst darunter, nie angeschnitten */
+/* Erster Bildschirm am Handy und Tablet: Texte stehen ganz da oder beginnen erst darunter, nie angeschnitten. Strich und Name kommen immer erst beim Scrollen */
 (function(){
  var h=document.getElementById('top'),b=document.getElementById('himg'),t=[['--l',h.querySelector('.lead')],['--o',h.querySelector('.owner')]],w=0;
  function hoehe(v){var p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;width:1px;height:100vh;height:100'+v;document.body.appendChild(p);var x=p.offsetHeight;p.remove();return x}
@@ -907,7 +907,7 @@ body.menu #burger::after{width:20px;height:20px;background:linear-gradient(45deg
   if(w>1080)return;
   var s=hoehe('svh'),l=hoehe('lvh');
   if(w<=760){var rest=oben(t[0][1])+t[0][1].offsetHeight-oben(b)-b.offsetHeight,min=w<480?300:400,frei;frei=s-rest-16;if(frei<min){var c=h.querySelector('.cta');frei=s-28-(oben(c)+c.offsetHeight-oben(b)-b.offsetHeight)}h.style.setProperty('--bild',Math.min(Math.max(frei,min),w*1.25)+'px')}
-  t.forEach(function(x){var y=oben(x[1]);if(y+x[1].offsetHeight>s-8&&y<l+20)h.style.setProperty(x[0],parseFloat(getComputedStyle(x[1]).marginTop)+l+24-y+'px')});
+  t.forEach(function(x){for(var n=0;n<8;n++){var y=oben(x[1]);if(!((x[0]==='--o'||y+x[1].offsetHeight>s-8)&&y<l+20))break;h.style.setProperty(x[0],parseFloat(getComputedStyle(x[1]).marginTop)+l+24-y+'px')}});
  }
  ordnen();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ordnen);
  addEventListener('resize',function(){if(innerWidth!==w)ordnen()});
