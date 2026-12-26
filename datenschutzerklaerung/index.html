@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../img/zs-symbol.png?v=3"><link rel="apple-touch-icon" href="../img/zs-handy.png?v=3">
 <link rel="preload" href="../fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=85">
+<link rel="stylesheet" href="../css/site.css?v=86">
 <style>.recht .sp-body .wrap{display:block}.recht .prose{max-width:760px;margin:0 auto}.recht .prose section{margin-bottom:34px}.recht .prose h2{font-size:clamp(24px,3vw,32px)}.recht .prose a:not(.btn){color:var(--bronze);text-decoration:underline;text-underline-offset:3px;word-break:break-word}</style>
 </head>
 <body>
@@ -46,7 +46,8 @@ nav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{rootMargin:'250px'});addEventListener('load',()=>document.querySelectorAll('main video').forEach(v=>vio.observe(v)));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
-document.querySelectorAll('.ba').forEach(ba=>{const r=ba.querySelector('input'),set=v=>{ba.style.setProperty('--p',v+'%');r.value=v};r.addEventListener('input',()=>set(r.value));
+document.querySelectorAll('.ba').forEach(ba=>{const r=ba.querySelector('input'),set=v=>{ba.style.setProperty('--p',v+'%');r.value=v};r.addEventListener('input',()=>set(r.value));let zieht=false;const hin=e=>{const b=ba.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100)))};
+ ba.addEventListener('pointerdown',e=>{zieht=ba.beruehrt=true;try{ba.setPointerCapture(e.pointerId)}catch(_){}if(e.pointerType==='mouse')hin(e)});ba.addEventListener('pointermove',e=>{if(zieht)hin(e)});['pointerup','pointercancel'].forEach(n=>ba.addEventListener(n,()=>zieht=false));ba.addEventListener('click',hin);
  const bo=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;bo.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const k=[50,22,78,50];let t0=0;
   const step=ts=>{if(!t0)t0=ts;const e=(ts-t0)/2600;if(e>=1){set(50);return}const g=Math.min(2,Math.floor(e*3)),f=e*3-g,q=f*f*(3-2*f);set(k[g]+(k[g+1]-k[g])*q);requestAnimationFrame(step)};
   setTimeout(()=>requestAnimationFrame(step),600)},{threshold:.55});bo.observe(ba)});
