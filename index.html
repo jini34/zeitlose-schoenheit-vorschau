@@ -833,26 +833,28 @@ h3{font-weight:400!important}
 /* Menü mit drei Strichen, offen als Kreuz */
 #burger::after,#burger:hover::after{width:26px;height:17px;transition:none;background:linear-gradient(var(--rot),var(--rot)) 0 0/100% 2px no-repeat,linear-gradient(var(--rot),var(--rot)) 0 50%/100% 2px no-repeat,linear-gradient(var(--rot),var(--rot)) 0 100%/100% 2px no-repeat}
 body.menu #burger::after{width:20px;height:20px;background:linear-gradient(45deg,transparent calc(50% - 1px),var(--rot) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),var(--rot) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+/* Laptop: Infokarte beginnt erst unter dem ersten Bildschirm */
+@media(min-width:1081px){.facts{margin-top:0}}
 /* Handy und Tablet: Termin-Knopf steht direkt unter der Begrüßung, der Text danach */
 @media(max-width:1080px){
- .hero-txt{display:flex;flex-direction:column}.hero-txt .cta{order:1;margin-top:28px}.hero .hero-txt .lead{order:2;margin:30px 0 0}.hero-txt .owner{order:3;margin-top:28px}
+ .hero-txt{display:flex;flex-direction:column}.hero-txt .cta{order:1;margin-top:28px}.hero .hero-txt .lead{order:2;margin:var(--l,30px) 0 0}.hero-txt .owner{order:3;margin-top:var(--o,28px)}
 }
-@media(min-width:761px) and (max-width:1080px){.hero{min-height:min(100svh,820px)}.hero .hero-grid{padding-top:120px;padding-bottom:70px}.hero-txt .cta{flex-direction:column;align-items:flex-start;gap:12px}.hero-txt .cta .btn{min-width:260px}.facts{margin-top:0}}
+@media(min-width:761px) and (max-width:1080px){.hero{min-height:100lvh}.hero .hero-grid{padding-top:120px;padding-bottom:70px}.hero-txt .cta{flex-direction:column;align-items:flex-start;gap:12px}.hero-txt .cta .btn{min-width:260px}.facts{margin-top:0}}
 @media(max-width:760px){
  .hero{min-height:0}.hero .hero-grid{padding-bottom:40px;gap:0;align-items:stretch}
- .hero-img{height:clamp(315px,56svh,450px);margin-bottom:0}
+ .hero-img{height:var(--bild,clamp(300px,calc(100svh - 318px),560px));margin-bottom:0}
  .hero-img img.amra-hero,.hero-img .hv{object-position:50% 52%;transform:none!important}.hero-img::after{height:15%;bottom:-1px;background:linear-gradient(rgba(250,246,241,0),var(--cream) 96%)}
  .hero-txt{margin-top:10px}.hero h1.h1k{margin-bottom:10px}
- .hero-txt .cta{flex-direction:column;flex-wrap:nowrap;gap:10px;margin-top:20px}.hero-txt .cta .btn{width:100%}
- .hero .hero-txt .lead{margin-top:26px;line-height:1.7;max-width:none}.hero-txt .owner{max-width:none;margin-top:24px}
+ .hero-txt .cta{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;margin-top:18px}.hero-txt .cta .btn{width:100%;padding:0 6px;font-size:12px;letter-spacing:.1em}.hero-txt .cta .lang{display:none}
+ .hero .hero-txt .lead{margin-top:var(--l,20px);line-height:1.5;max-width:none}.hero-txt .owner{max-width:none;margin-top:var(--o,24px)}
  .facts{margin-top:0}
  .sec{padding:64px 0}.lh{margin-bottom:32px}.pics{max-width:310px}
  .sec .label,.lips .label{margin-bottom:16px}.sec h2+.lead,.lips h2+.lead,.ba-head .lead,.studio-kopf .lead{margin-top:18px}
  .flow{grid-template-columns:1fr;gap:24px;margin-top:34px} .flow .st{display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:20px;align-content:center;margin:0}.flow .st .pic{grid-row:1/span 5;aspect-ratio:3/4}.flow .st::before,.flow .st::after{content:"";grid-column:2;align-self:stretch}.flow .st::before{order:0}.flow .st .n{margin:0 0 4px}.flow .st h3,.flow .st p,.flow .st .n{grid-column:2}
 }
 @media(max-width:560px){.card video,.card img{aspect-ratio:1/1}}
-@media(max-width:479px) and (max-height:620px){.hero-img img.amra-hero,.hero-img .hv{object-position:50% 36%}}
-@media(min-width:480px) and (max-width:760px){.hero-img{height:clamp(400px,58svh,600px)}}
+@media(max-width:479px) and (max-height:620px){.hero-img img.amra-hero,.hero-img .hv{object-position:50% 45%}}
+@media(min-width:761px) and (max-width:1080px) and (max-height:480px){.hero .hero-grid{padding-top:88px;align-items:start}.hero h1.h1k{margin-bottom:14px}.hero-txt .cta{flex-direction:row;margin-top:18px}.hero-txt .cta .btn{min-width:0;padding:0 20px;font-size:12px;letter-spacing:.1em}.hero-txt .cta .lang{display:none}}
 @media(max-width:560px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 20px}footer .wrap>:first-child,footer .wrap>:last-child:not(:nth-child(-n+6)){grid-column:1/-1}}
 </style>
 </head>
@@ -874,7 +876,7 @@ body.menu #burger::after{width:20px;height:20px;background:linear-gradient(45deg
   <p class="lead rv d2">Mit individuellen Behandlungen und viel Liebe zum Detail möchte ich nicht verändern, sondern das Besondere an dir hervorheben, in einer Atmosphäre, in der du dich rundum wohlfühlen kannst.</p>
   <div class="cta rv d3">
    <a class="btn btn-champ" href="#termin" data-book>Termin anfragen</a>
-   <a class="btn btn-glass" href="#behandlungen">Leistungen entdecken</a>
+   <a class="btn btn-glass" href="#behandlungen"><span>Leistungen<span class="lang"> entdecken</span></span></a>
   </div>
   <div class="owner rv d4"><span><b>Amra Sejdinovic</b><i aria-hidden="true">✦</i>Inhaberin und Kosmetikerin</span></div>
  </div>
@@ -885,6 +887,23 @@ body.menu #burger::after{width:20px;height:20px;background:linear-gradient(45deg
  </div>
  <div class="scroll" aria-hidden="true">Entdecken<i></i></div>
 </section>
+<script>
+/* Erster Bildschirm am Handy und Tablet: Texte stehen ganz da oder beginnen erst darunter, nie angeschnitten */
+(function(){
+ var h=document.getElementById('top'),b=document.getElementById('himg'),t=[['--l',h.querySelector('.lead')],['--o',h.querySelector('.owner')]],w=0;
+ function hoehe(v){var p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;width:1px;height:100vh;height:100'+v;document.body.appendChild(p);var x=p.offsetHeight;p.remove();return x}
+ function oben(e){return e.getBoundingClientRect().top+window.pageYOffset}
+ function ordnen(){
+  w=innerWidth;['--bild','--l','--o'].forEach(function(v){h.style.removeProperty(v)});
+  if(w>1080)return;
+  var s=hoehe('svh'),l=hoehe('lvh');
+  if(w<=760){var rest=oben(t[0][1])+t[0][1].offsetHeight-oben(b)-b.offsetHeight,min=w<480?300:400,frei;frei=s-rest-16;if(frei<min){var c=h.querySelector('.cta');frei=s-28-(oben(c)+c.offsetHeight-oben(b)-b.offsetHeight)}h.style.setProperty('--bild',Math.min(Math.max(frei,min),w*1.25)+'px')}
+  t.forEach(function(x){var y=oben(x[1]);if(y+x[1].offsetHeight>s-8&&y<l+20)h.style.setProperty(x[0],parseFloat(getComputedStyle(x[1]).marginTop)+l+24-y+'px')});
+ }
+ ordnen();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ordnen);
+ addEventListener('resize',function(){if(innerWidth!==w)ordnen()});
+})();
+</script>
 
 <div class="facts"><div class="wrap"><div class="row rv">
  <div class="fact"><b>5,0</b><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span><small>aus 59 Bewertungen auf Google</small></div>
