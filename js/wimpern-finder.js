@@ -18,7 +18,7 @@
       ['Am liebsten gar nicht', 0], ['Nur ein bisschen Mascara', 1], ['Mascara und Lidstrich', 2], ['Ich liebe das volle Programm', 3]] },
     { f: 'Wann möchtest du deine Wimpern tragen?', a: [
       ['Jeden Tag, ganz unkompliziert', 0], ['Im Alltag und zum Ausgehen', 1], ['Für einen besonderen Anlass', 2], ['Immer, ich bin gern gestylt', 3]] },
-    { f: 'Extensions werden nach 2 bis 3,5 Wochen aufgefüllt. Passt das für dich?', a: [
+    { f: 'Extensions werden nach 2 bis 4 Wochen aufgefüllt. Passt das für dich?', a: [
       ['Ja, das mache ich gern', 'ja'], ['Ja, wenn es sich lohnt', 'ja'], ['Lieber etwas ohne Auffüllen', 'nein']] }
   ];
 
