@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../../img/zs-symbol.png?v=3"><link rel="apple-touch-icon" href="../../img/zs-handy.png?v=5">
 <link rel="preload" href="../../fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css?v=97">
+<link rel="stylesheet" href="../../css/site.css?v=98">
 <style>
 .blog .sp-body .wrap{display:block}
 .bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
@@ -72,7 +72,6 @@ const nav=$('#nav'),burger=$('#burger');
 const menu=o=>{nav.classList.toggle('open',o);document.body.classList.toggle('menu',o);burger.setAttribute('aria-expanded',o);burger.querySelector('b').textContent=o?'Schließen':'Menü';burger.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen')};
 burger.addEventListener('click',()=>menu(!nav.classList.contains('open')));
 nav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{rootMargin:'250px'});addEventListener('load',()=>document.querySelectorAll('main video').forEach(v=>vio.observe(v)));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('.ba').forEach(ba=>{const r=ba.querySelector('input'),set=v=>{ba.style.setProperty('--p',v+'%');r.value=v};r.addEventListener('input',()=>set(r.value));let zieht=false;const hin=e=>{const b=ba.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100)))};
@@ -85,6 +84,7 @@ let last=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(!document.bod
 <script src="../../js/termin.js?v=8" data-root="../../" defer></script>
 <script src="../../js/pmu-hinweis.js?v=8" data-root="../../" defer></script>
 <script src="../../js/kontakt.js?v=1" defer></script>
+<script src="../../js/videos.js?v=1" defer></script>
 <script src="../../js/menue.js?v=1" defer></script>
 </body>
 </html>

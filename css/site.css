@@ -785,7 +785,7 @@ h3{font-weight:400!important}
 .st .n{font:500 12.5px/1.4 "Jost",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6b4a2f;margin:28px 0 12px;padding:0}
 .st p{margin-top:14px;line-height:1.7}
 .card h3{margin-top:26px}.card p{margin-top:14px;margin-bottom:22px;line-height:1.65}
-.svcgroup{padding-top:34px;padding-bottom:22px}.svcgroup>p{margin:10px 0 22px}
+.svcgroup{padding-top:34px;padding-bottom:22px}.svcgroup>p{margin:10px 0 22px}.svcgroup>.svc-hin{margin:0;padding:16px 0 10px;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
 .ba-cap h3{margin:10px 0 12px}
 #preise.allsvc{padding-top:clamp(56px,6vw,88px)}
 @media(max-width:760px){.rh{row-gap:44px!important}}
