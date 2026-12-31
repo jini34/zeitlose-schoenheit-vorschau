@@ -11,7 +11,9 @@
   <div id="bkform-wrap">
    <p class="lbl">Wofür interessierst du dich?</p><p class="chips-h">Du kannst auch mehrere Behandlungen antippen.</p>
    <div class="chips" id="svc"></div>
-   <p class="lbl">Wann passt es dir meistens?</p>
+   <p class="lbl">An welchen Tagen passt es dir?</p><p class="chips-h">Du kannst auch mehrere Tage antippen.</p>
+   <div class="chips" id="days"></div>
+   <p class="lbl">Und zu welcher Zeit?</p>
    <div class="chips" id="when"></div>
    <form class="form" id="bkform" novalidate>
     <label>Vor- und Nachname*<input id="fn" autocomplete="name"></label>
@@ -27,7 +29,7 @@
  </div>
 </div>`);
 
-  const bk = $('#bk'); let svc = '', when = '';
+  const bk = $('#bk'); let svc = '', when = '', days = '';
   const chips = (id, list, set, mehr) => {
     const el = $(id);
     el.innerHTML = list.map(t => t[0] === '#' ? `<span class="chips-g">${t.slice(1)}</span>` : `<button type="button" aria-pressed="false">${t}</button>`).join('');
@@ -42,6 +44,7 @@
     });
   };
   chips('#svc', ['#Permanent Make-up', 'Powder Brows', 'Lippenpigmentierung', 'Wimpernkranzverdichtung', 'Permanent Make-up Korrektur', '#Lifting', 'Brow Lifting', 'Brow Lifting Deluxe', 'Lash Lifting', 'Korean Lash Lift', '#Farbe und Form', 'Henna Brows', 'Fadentechnik', 'Augenbrauen färben', 'Wimpern färben', '#Wimpern-Extensions', 'Wimpernverlängerung', 'Wimpern auffüllen', '#Noch unsicher?', 'Erst mal beraten lassen'], t => svc = t, true);
+  chips('#days', ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], t => days = t, true);
   chips('#when', ['Vormittag', 'Nachmittag', 'Abend', 'Egal'], t => when = t);
 
   const open = s => {
@@ -76,7 +79,7 @@
     $('#ferr').textContent = err; if (err) return;
     const v = id => $(id).value.trim(), line = (k, t) => t ? `${k}: ${t}\n` : '';
     const url = 'https://wa.me/436604912003?text=' + encodeURIComponent('Hallo Amra, ich möchte gern einen Termin anfragen.\n\n'
-      + line('Name', v('#fn')) + line('Telefon', v('#fp')) + line('Interesse', svc) + line('Passt mir meistens', when) + line('Mein Wunsch', v('#fm'))
+      + line('Name', v('#fn')) + line('Telefon', v('#fp')) + line('Interesse', svc) + line('Tage', days) + line('Uhrzeit', when) + line('Mein Wunsch', v('#fm'))
       + '\nBitte ruf mich an, damit wir gemeinsam einen Termin ausmachen können.');
     $('#wago').href = url; $('#bkform-wrap').hidden = true; $('#done').hidden = false; $('#doneh').focus();
     const w = window.open(url, '_blank'); if (w) w.opener = null; else location.href = url;
