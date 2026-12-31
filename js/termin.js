@@ -44,7 +44,7 @@
     });
   };
   chips('#svc', ['#Permanent Make-up', 'Powder Brows', 'Lippenpigmentierung', 'Wimpernkranzverdichtung', 'Permanent Make-up Korrektur', '#Lifting', 'Brow Lifting', 'Brow Lifting Deluxe', 'Lash Lifting', 'Korean Lash Lift', '#Farbe und Form', 'Henna Brows', 'Fadentechnik', 'Augenbrauen färben', 'Wimpern färben', '#Wimpern-Extensions', 'Wimpernverlängerung', 'Wimpern auffüllen', '#Noch unsicher?', 'Erst mal beraten lassen'], t => svc = t, true);
-  chips('#days', ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], t => days = t, true);
+  chips('#days', ['Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], t => days = t, true);
   chips('#when', ['Vormittag', 'Nachmittag', 'Abend', 'Egal'], t => when = t);
 
   const open = s => {
